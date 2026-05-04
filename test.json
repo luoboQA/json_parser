@@ -1,0 +1,21 @@
+{
+    "name": "JSON Parser Test",
+    "version": 1.0,
+    "features": ["null", "boolean", "number", "string", "array", "object"],
+    "data": {
+        "null_value": null,
+        "bool_true": true,
+        "bool_false": false,
+        "integer": 42,
+        "float": 3.14159,
+        "scientific": 6.02e23,
+        "string": "Hello, 世界",
+        "escaped": "Line1\nLine2\tTabbed"
+    },
+    "empty_array": [],
+    "empty_object": {},
+    "nested": {
+        "array": [1, 2, 3, [4, 5, 6]],
+        "object": {"a": 1, "b": 2, "c": {"d": 3}}
+    }
+}

@@ -1,0 +1,44 @@
+===============================================================================
+JSON Parser - 简单递归下降JSON解析器实现
+===============================================================================
+
+
+## 项目结构
+JSONParser.h
+├── JSONParser 类（主解析器）
+│   ├── Value 类（嵌套类，表示JSON值）
+│   │   ├── 类型定义（Null/Boolean/Number/String/Array/Object）
+│   │   ├── 类型判断（isNull/isBool/isNumber...）
+│   │   ├── 值获取（asBool/asNumber/asString...）
+│   │   ├── 值设置（setNull/setBool/setNumber...）
+│   │   ├── 容器操作（arrayPushBack/objectInsert）
+│   │   └── 格式化输出（toString）
+│   ├── 解析核心
+│   │   ├── parseValue()   → 解析入口
+│   │   ├── parseNull()    → 解析null
+│   │   ├── parseBoolean() → 解析true/false
+│   │   ├── parseString()  → 解析字符串（支持转义）
+│   │   ├── parseNumber()  → 解析数字（整数/浮点/科学计数）
+│   │   ├── parseArray()   → 解析数组
+│   │   └── parseObject()  → 解析对象
+│   ├── 辅助函数
+│   │   ├── skipWhitespace() → 跳过空白字符（管理行号/列号）
+│   │   ├── current()       → 查看当前字符
+│   │   ├── consume()       → 消费当前字符
+│   │   ├── match()         → 匹配并消费预期字符
+│   │   └── error()         → 抛出解析错误（带位置）
+│   └── 成员变量
+│       ├── input    → 待解析的JSON字符串
+│       ├── position → 当前解析位置
+│       ├── line     → 当前行号（错误定位）
+│       └── column   → 当前列号（错误定位）
+
+main.cpp
+├── readFile()    → 读取文件内容
+├── runTests()    → 运行8个单元测试
+└── main()        → 入口（文件解析/测试运行）
+
+test.json         → 测试数据文件
+
+## Resource
+https://dev.to/uponthesky/c-making-a-simple-json-parser-from-scratch-250g
